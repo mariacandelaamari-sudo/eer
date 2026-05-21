@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas - Sanatorio Allende S.A.</title>
+    <style>
+        :root {
+            --allende-blue: #0076bc;
+            --allende-dark: #2c3e50;
+            --bg-gray: #f4f6f9;
+            --text-main: #333333;
+            --border-color: #cbd5e1;
+            --card-bg: #ffffff;
+            --success-green: #2ecc71;
+            --section-reeval-bg: #fcfcfc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Calibri', 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            font-size: 11px;
+            line-height: 1.2;
+        }
+
+        .navbar-allende {
+            background-color: var(--allende-blue);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 38px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+
+        .navbar-center { font-size: 13px; font-weight: bold; letter-spacing: 0.5px; }
+        .main-content { max-width: 800px; margin: 10px auto; padding: 0 10px; }
+
+        .modulo-titulo {
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            background-color: var(--allende-dark);
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .modulo-titulo.reeval { background-color: #7f8c8d; margin-top: 15px; }
+
+        .seccion-bloque {
+            background: var(--card-bg);
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--allende-blue);
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .contenedor-flex { display: flex; flex-direction: column; gap: 5px; }
+
+        .fila-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 2px 0;
+        }
+
+        .grupo-mini-inputs { display: flex; align-items: center; gap: 4px; }
+
+        .input-hc {
+            width: 140px;
+            padding: 2px 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            font-size: 11px;
+            height: 20px;
+        }
+
+        .input-pequeno {
+            width: 45px;
+            padding: 2px 4px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            text-align: center;
+            font-size: 11px;
+            height: 20px;
+        }
+
+        .input-texto {
+            flex: 1;
+            padding: 2px 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            min-width: 140px;
+            font-size: 11px;
+            height: 20px;
+        }
+
+        .input-medico {
+            width: 50px;
+            padding: 2px 4px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            text-align: center;
+            font-size: 11px;
+            height: 20px;
+        }
+
+        .control { display: flex; align-items: center; cursor: pointer; font-weight: bold; }
+        .control input[type="checkbox"] { width: 14px; height: 14px; margin-right: 4px; cursor: pointer; }
+        input[type="radio"] { width: 13px; height: 13px; cursor: pointer; }
+
+        .campo-libre { margin-bottom: 4px; }
+        .campo-libre label { display: block; margin-bottom: 2px; font-weight: bold; }
+        .campo-metodo-comp { margin-bottom: 6px; }
+        .campo-metodo-comp label { display: block; margin-bottom: 2px; font-weight: bold; }
+
+        textarea {
+            width: 100%;
+            padding: 4px 6px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            resize: vertical;
+            font-family: 'Calibri', sans-serif;
+            font-size: 11px;
+        }
+
+        .contenedor-binario {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: #f8fafc;
+            padding: 5px 8px;
+            border-radius: 3px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .fila-opciones { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .opciones-si-no, .opciones-o2 { display: flex; gap: 10px; }
+        .opciones-si-no label, .opciones-o2 label { cursor: pointer; display: flex; align-items: center; gap: 3px; }
+
+        .sub-seccion { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px dashed #e2e8f0; }
+        .sub-seccion:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .fila-intervenida, .fila-inputs-medicos { display: flex; gap: 12px; align-items: center; margin-top: 3px; }
+        .campo-medico { display: flex; align-items: center; gap: 4px; font-weight: bold; }
+        .fila-oxigeno { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-weight: bold; }
+
+        .calculadora-glasgow {
+            background: #f1f5f9;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-top: 3px;
+            border-left: 3px solid var(--allende-blue);
+        }
+
+        .fila-glasgow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .fila-glasgow select { padding: 1px 3px; border-radius: 3px; border: 1px solid var(--border-color); font-size: 11px; height: 18px; }
+        .resultado-score-glasgow { text-align: right; font-weight: bold; color: var(--allende-dark); }
+
+        .bloque-acciones { margin-top: 15px; display: flex; flex-direction: column; gap: 8px; }
+        .contenedor-botones-principales { display: flex; gap: 8px; width: 100%; }
+
+        .btn-principal {
+            background-color: var(--allende-blue);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-family: 'Calibri', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            flex: 1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-principal:hover { background-color: #005fa0; }
+        .btn-principal.reeval-btn { background-color: #27ae60; }
+        .btn-principal.reeval-btn:hover { background-color: #219653; }
+
+        .btn-restart {
+            background-color: #e2e8f0;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 10px 16px;
+            font-family: 'Calibri', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .btn-restart:hover { background-color: #cbd5e1; }
+        .btn-copiar { background-color: #7f8c8d; color: white; border: none; padding: 6px 12px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+        .textarea-evolucion { background-color: #fafbfc; border: 1px solid #b2bec3; font-family: 'Consolas', monospace; font-size: 11px; padding: 10px; }
+        .feedback-copiado { color: var(--success-green); font-weight: bold; font-size: 10px; display: none; }
+        
+        .loading-text { font-weight: bold; color: #d35400; display: none; margin-left: 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+<div class="navbar-allende">
+    <div class="navbar-center"><span>SANATORIO ALLENDE S.A. - ERR DATABASE SYNC</span></div>
+</div>
+
+<div class="main-content">
+
+    <section class="seccion-bloque">
+        <h2>DATOS GENERALES</h2>
+        <div class="fila-input">
+            <span style="font-weight: bold;">Número de HC:</span>
+            <input type="text" id="identificador_hc" class="input-hc" placeholder="Ej: 1234567" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+    </section>
+
+    <div class="modulo-titulo">📋 F-01: ACTIVACIÓN DEL EQUIPO DE RESPUESTA RÁPIDA</div>
+
+    <section class="seccion-bloque">
+        <h2>1. MOTIVO DE ACTIVACIÓN</h2>
+        <div class="contenedor-flex">
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="check_news"><span>NEWS ≥</span></label>
+                <input type="number" id="valor_news" class="input-pequeno" placeholder="Valor">
+            </div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="check_resp"><span>Deterioro respiratorio</span></label>
+                <div class="grupo-mini-inputs">
+                    <span>FR:</span><input type="number" id="valor_fr_resp" class="input-pequeno" placeholder="rpm">
+                    <span>SAT:</span><input type="number" id="valor_sat_resp" class="input-pequeno" placeholder="%">
+                </div>
+            </div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="check_hemo"><span>Compromiso hemodinámico</span></label>
+                <div class="grupo-mini-inputs">
+                    <span>TA:</span><input type="text" id="valor_ta_hemo" class="input-pequeno" placeholder="mmHg">
+                    <span>FC:</span><input type="number" id="valor_fc_hemo" class="input-pequeno" placeholder="lpm">
+                    <span>FR:</span><input type="number" id="valor_fr_hemo" class="input-pequeno" placeholder="rpm">
+                </div>
+            </div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="check_sensorio"><span>Alteración del sensorio</span></label></div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="check_otro"><span>Otro:</span></label>
+                <input type="text" id="texto_otro" class="input-texto" placeholder="Especifique...">
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion-bloque">
+        <h2>2. ANTECEDENTES RELEVANTES</h2>
+        <div class="campo-libre">
+            <label for="diag_internacion">Diagnóstico de internación:</label>
+            <textarea id="diag_internacion" rows="1" placeholder="Diagnóstico principal..."></textarea>
+        </div>
+        <div class="campo-libre">
+            <label for="comorbilidades">Comorbilidades relevantes:</label>
+            <textarea id="comorbilidades" rows="1" placeholder="HTA, DBT, etc..."></textarea>
+        </div>
+        <div class="contenedor-binario">
+            <div class="fila-opciones">
+                <span>Directivas anticipadas:</span>
+                <div class="opciones-si-no">
+                    <label><input type="radio" name="directivas" value="Sí"> Sí</label>
+                    <label><input type="radio" name="directivas" value="No"> No</label>
+                </div>
+            </div>
+            <div class="fila-opciones">
+                <span>ONR / AET:</span>
+                <div class="opciones-si-no">
+                    <label><input type="radio" name="onr" value="Sí"> Sí</label>
+                    <label><input type="radio" name="onr" value="No"> No</label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seccion-bloque">
+        <h2>3. EVALUACIÓN CLÍNICA INICIAL (ABCDEF)</h2>
+        <div class="sub-seccion">
+            <div class="fila-intervenida">
+                <span><strong>A</strong> – Vía aérea intervenida:</span>
+                <div class="opciones-si-no">
+                    <label><input type="radio" name="via_intervenida" value="Sí"> Sí</label>
+                    <label><input type="radio" name="via_intervenida" value="No"> No</label>
+                </div>
+                <input type="text" id="via_detalle" class="input-texto" placeholder="Dispositivo...">
+            </div>
+        </div>
+        <div class="sub-seccion">
+            <div class="fila-inputs-medicos">
+                <span><strong>B</strong> – Resp:</span>
+                <div class="campo-medico"><span>FR:</span><input type="number" id="eval_fr" class="input-medico" placeholder="rpm"></div>
+                <div class="campo-medico"><span>SatO₂:</span><input type="number" id="eval_sat" class="input-medico" placeholder="%"></div>
+                <div class="opciones-o2" style="margin-left:10px;">
+                    <label><input type="radio" name="opcion_o2" value="Aire ambiente"> Aire ambiente</label>
+                    <label><input type="radio" name="opcion_o2" value="Cánula"> Cánula</label>
+                    <label><input type="radio" name="opcion_o2" value="Máscara"> Máscara</label>
+                </div>
+            </div>
+        </div>
+        <div class="sub-seccion">
+            <div class="fila-inputs-medicos">
+                <span><strong>C</strong> – Circ:</span>
+                <div class="campo-medico"><span>TA:</span><input type="text" id="eval_ta" class="input-medico" placeholder="mmHg" style="width:55px;"></div>
+                <div class="campo-medico"><span>FC:</span><input type="number" id="eval_fc" class="input-medico" placeholder="lpm"></div>
+                <div class="opciones-o2" style="margin-left:10px;">
+                    <span>Perfusión:</span>
+                    <label><input type="radio" name="opcion_perfusion" value="Adecuada"> Adecuada</label>
+                    <label><input type="radio" name="opcion_perfusion" value="Comprometida"> Comprometida</label>
+                </div>
+            </div>
+        </div>
+        <div class="sub-seccion">
+            <span style="font-weight:bold;">D – Neurológico:</span>
+            <div class="calculadora-glasgow">
+                <div class="fila-glasgow">
+                    <span>Ocular:</span>
+                    <select id="gcs_ocular" onchange="calcularGlasgow()">
+                        <option value="4">4 - Espontánea</option>
+                        <option value="3">3 - Verbal</option>
+                        <option value="2">2 - Al dolor</option>
+                        <option value="1">1 - Sin resp.</option>
+                    </select>
+                    <span>Verbal:</span>
+                    <select id="gcs_verbal" onchange="calcularGlasgow()">
+                        <option value="5">5 - Orientado</option>
+                        <option value="4">4 - Confuso</option>
+                        <option value="3">3 - Inapropiado</option>
+                        <option value="2">2 - Incomprensible</option>
+                        <option value="1">1 - Sin resp.</option>
+                    </select>
+                    <span>Motora:</span>
+                    <select id="gcs_motora" onchange="calcularGlasgow()">
+                        <option value="6">6 - Obedece</option>
+                        <option value="5">5 - Localiza</option>
+                        <option value="4">4 - Retira</option>
+                        <option value="3">3 - Flexión Anorm.</option>
+                        <option value="2">2 - Extensión</option>
+                        <option value="1">1 - Sin resp.</option>
+                    </select>
+                </div>
+                <div class="resultado-score-glasgow">Glasgow: <span id="gcs_total_pantalla">15</span>/15</div>
+            </div>
+            <div class="fila-oxigeno" style="justify-content: flex-start; gap: 20px; margin-top:2px;">
+                <div class="grupo-binario-inline">
+                    <span>Confusión:</span>
+                    <div class="opciones-o2" style="display: inline-flex; margin-left: 4px;">
+                        <label><input type="radio" name="opcion_confusion" value="Sí"> Sí</label>
+                        <label><input type="radio" name="opcion_confusion" value="No"> No</label>
+                    </div>
+                </div>
+                <div class="grupo-binario-inline">
+                    <span>Agitación:</span>
+                    <div class="opciones-o2" style="display: inline-flex; margin-left: 4px;">
+                        <label><input type="radio" name="opcion_intervencion_agitacion" value="Sí"> Sí</label>
+                        <label><input type="radio" name="opcion_intervencion_agitacion" value="No"> No</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sub-seccion">
+            <div class="fila-inputs-medicos">
+                <span><strong>E</strong> – Exp:</span>
+                <div class="campo-medico"><span>Temp:</span><input type="number" step="0.1" id="eval_temp" class="input-medico" placeholder="°C"></div>
+                <div class="campo-medico"><span>EVA:</span><input type="number" id="eval_eva" class="input-medico" placeholder="0-10"></div>
+                <div class="campo-medico"><span>Glucemia:</span><input type="number" id="eval_glucemia" class="input-medico" placeholder="mg/dl"></div>
+            </div>
+            <div class="campo-libre" style="margin-top: 4px;"><textarea id="eval_otros_hallazgos" rows="1" placeholder="Otros hallazgos relevantes..."></textarea></div>
+        </div>
+    </section>
+
+    <section class="seccion-bloque">
+        <h2>4. IMPRESIÓN DIAGNÓSTICA</h2>
+        <textarea id="impresion_diagnostica" rows="2" placeholder="Impresión diagnóstica principal..."></textarea>
+    </section>
+
+    <section class="seccion-bloque">
+        <h2>5. INTERVENCIONES REALIZADAS POR EL ERR</h2>
+        <div class="contenedor-flex">
+            <div class="fila-input"><label class="control"><input type="checkbox" id="int_oxigeno"><span>Oxigenoterapia</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="int_aspiracion"><span>Aspiración de secreciones</span></label></div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="int_farmacos"><span>Tratamiento farmacológico:</span></label>
+                <input type="text" id="int_farmacos_detalle" class="input-texto" placeholder="Fármacos...">
+            </div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="int_fluidos"><span>Expansión con fluidos</span></label></div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="int_antibioticos"><span>Ajuste / inicio antibióticos:</span></label>
+                <input type="text" id="int_antibioticos_detalle" class="input-texto" placeholder="Antibiótico...">
+            </div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="int_analgesia"><span>Analgesia</span></label></div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="int_estudios"><span>Solicitud de estudios:</span></label>
+                <input type="text" id="int_estudios_detalle" class="input-texto" placeholder="Estudios...">
+            </div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="int_interconsulta"><span>Interconsulta (UTI / UCO):</span></label>
+                <input type="text" id="int_interconsulta_detalle" class="input-texto" placeholder="Servicio...">
+            </div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="int_proporcionalidad"><span>Revisión de proporcionalidad terapéutica</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="int_familia"><span>Comunicación con familia</span></label></div>
+        </div>
+    </section>
+
+    <section class="seccion-bloque">
+        <h2>6. PLAN DEFINIDO</h2>
+        <div class="contenedor-flex">
+            <div class="fila-input"><label class="control"><input type="checkbox" id="plan_sala"><span>Continuar en sala con monitoreo</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="plan_1hora"><span>Reevaluación en 1 hora</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="plan_30min"><span>Reevaluación en 30 min</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="plan_escalamiento"><span>Escalamiento a UTI / UCO</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="plan_adecuacion"><span>Adecuación del esfuerzo terapéutico</span></label></div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="plan_otro"><span>Otro:</span></label>
+                <input type="text" id="plan_otro_detalle" class="input-texto" placeholder="Conducta...">
+            </div>
+        </div>
+    </section>
+
+
+    <div class="modulo-titulo reeval">🔄 F-02: ERR REEVALUACIÓN - CONTROL Y SEGUIMIENTO</div>
+
+    <section class="seccion-bloque" style="background-color: var(--section-reeval-bg);">
+        <h2>1. RESPUESTA A LAS INTERVENCIONES</h2>
+        <div class="contenedor-flex">
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_resp_mejoria"><span>Mejoría clínica</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_resp_estabilidad"><span>Estabilidad parcial</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_resp_sin_cambios"><span>Sin cambios</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_resp_empeoramiento"><span>Empeoramiento</span></label></div>
+        </div>
+    </section>
+
+    <section class="seccion-bloque" style="background-color: var(--section-reeval-bg);">
+        <h2>2. PARÁMETROS CLÍNICOS ACTUALES DE CONTROL</h2>
+        <div class="sub-seccion">
+            <div class="fila-inputs-medicos">
+                <span><strong>A/B</strong> – Resp:</span>
+                <div class="campo-medico"><span>FR:</span><input type="number" id="re_fr" class="input-medico" placeholder="rpm"></div>
+                <div class="campo-medico"><span>SatO₂:</span><input type="number" id="re_sat" class="input-medico" placeholder="%"></div>
+                <div class="opciones-o2" style="margin-left:10px;">
+                    <span>Soporte O2:</span>
+                    <label><input type="radio" name="re_opcion_o2" value="Aire ambiente"> Aire ambiente</label>
+                    <label><input type="radio" name="re_opcion_o2" value="Cánula"> Cánula</label>
+                    <label><input type="radio" name="re_opcion_o2" value="Máscara"> Máscara</label>
+                    <label><input type="radio" name="re_opcion_o2" value="MFL"> MFL</label>
+                </div>
+            </div>
+        </div>
+        <div class="sub-seccion">
+            <div class="fila-inputs-medicos">
+                <span><strong>C</strong> – Circ:</span>
+                <div class="campo-medico"><span>TA:</span><input type="text" id="re_ta" class="input-medico" placeholder="mmHg" style="width:55px;"></div>
+                <div class="campo-medico"><span>FC:</span><input type="number" id="re_fc" class="input-medico" placeholder="lpm"></div>
+                <div class="opciones-o2" style="margin-left:10px;">
+                    <span>Perfusión:</span>
+                    <label><input type="radio" name="re_perfusion" value="Adecuada"> Adecuada</label>
+                    <label><input type="radio" name="re_perfusion" value="Fria/Compromiso"> Comprometida</label>
+                </div>
+            </div>
+        </div>
+        <div class="sub-seccion">
+            <div class="fila-inputs-medicos">
+                <span><strong>D/E</strong> – Neurológico y General:</span>
+                <div class="campo-medico"><span>GCS:</span><input type="number" id="re_gcs" class="input-medico" placeholder="15" min="3" max="15"></div>
+                <div class="campo-medico"><span>Temp:</span><input type="number" step="0.1" id="re_temp" class="input-medico" placeholder="°C"></div>
+                <div class="campo-medico"><span>Glucemia:</span><input type="number" id="re_gluc" class="input-medico" placeholder="mg/dl"></div>
+            </div>
+            <div class="campo-libre" style="margin-top: 5px;"><textarea id="re_comentarios" rows="1" placeholder="Evolución clínica, mecánica u otros..."></textarea></div>
+        </div>
+    </section>
+
+    <section class="seccion-bloque" style="background-color: var(--section-reeval-bg);">
+        <h2>RESULTADOS DE MÉTODOS COMPLEMENTARIOS</h2>
+        <div class="campo-metodo-comp"><label for="re_metodo_laboratorio">Laboratorio:</label><textarea id="re_metodo_laboratorio" rows="1" placeholder="EAB, Láctico..."></textarea></div>
+        <div class="campo-metodo-comp"><label for="re_metodo_imagen">Imágen:</label><textarea id="re_metodo_imagen" rows="1" placeholder="Rx, Eco..."></textarea></div>
+        <div class="campo-metodo-comp"><label for="re_metodo_ecg">ECG:</label><textarea id="re_metodo_ecg" rows="1" placeholder="Ritmo, FC..."></textarea></div>
+    </section>
+
+    <section class="seccion-bloque" style="background-color: var(--section-reeval-bg);">
+        <h2>3. PLAN DEFINIDO</h2>
+        <div class="contenedor-flex">
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_plan_sala"><span>Continuar en sala con monitoreo</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_plan_1hora"><span>Reevaluación en 1 hora por ERR</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_plan_30min"><span>Reevaluación en 30 min</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_plan_escalamiento"><span>Escalamiento a UTI / UCO</span></label></div>
+            <div class="fila-input"><label class="control"><input type="checkbox" id="re_plan_adecuacion"><span>Adecuación del esfuerzo terapéutico</span></label></div>
+            <div class="fila-input">
+                <label class="control"><input type="checkbox" id="re_plan_otro"><span>Otro:</span></label>
+                <input type="text" id="re_plan_otro_detalle" class="input-texto" placeholder="Nueva conducta libre...">
+            </div>
+        </div>
+    </section>
+
+    <div class="bloque-acciones">
+        <div class="contenedor-botones-principales">
+            <button class="btn-principal" onclick="procesarFormulario(1)">Generar y Guardar F-01 (Activación)</button>
+            <button class="btn-principal reeval-btn" onclick="procesarFormulario(2)">Generar y Guardar F-02 (Reevaluación)</button>
+        </div>
+        
+        <div id="txt_sincronizando" class="loading-text">⏳ Guardando en la base de datos central... No cierres la ventana.</div>
+        
+        <section class="seccion-bloque" style="margin-bottom: 0;">
+            <h2>Nota de Evolución ERR Generada</h2>
+            <textarea id="resultado_volucion" class="textarea-evolucion" rows="10" readonly placeholder="La evolución consolidada aparecerá aquí..."></textarea>
+            <div style="margin-top: 6px; display: flex; align-items: center; gap: 10px;">
+                <button class="btn-copiar" onclick="copiarTexto()">Copiar al Portapapeles</button>
+                <span id="txt_copiado" class="feedback-copiado">✓ ¡Copiado con éxito!</span>
+                <span id="txt_guardado_ok" style="color:#2ecc71; font-weight:bold; display:none;">✓ ¡Datos guardados en la planilla!</span>
+            </div>
+        </section>
+
+        <button class="btn-restart" onclick="restartFormulario()">🔄 Resetear todo el formulario (Restart)</button>
+    </div>
+
+</div>
+
+<script>
+    const URL_GOOGLE_SHEETS = "TU_URL_DE_APPS_SCRIPT_AQUI";
+
+    function calcularGlasgow() {
+        const ocular = parseInt(document.getElementById('gcs_ocular').value) || 4;
+        const verbal = parseInt(document.getElementById('gcs_verbal').value) || 5;
+        const motora = parseInt(document.getElementById('gcs_motora').value) || 6;
+        document.getElementById('gcs_total_pantalla').innerText = ocular + verbal + motora;
+    }
+
+    function restartFormulario() {
+        if(confirm("¿Estás seguro de que querés borrar todo el contenido para cargar un nuevo paciente o control?")) {
+            const inputs = document.querySelectorAll('input[type="text"], input[type="number"], textarea');
+            inputs.forEach(input => input.value = '');
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(rb => rb.checked = false);
+            document.getElementById('gcs_ocular').value = "4";
+            document.getElementById('gcs_verbal').value = "5";
+            document.getElementById('gcs_motora').value = "6";
+            document.getElementById('gcs_total_pantalla').innerText = "15";
+            document.getElementById('resultado_volucion').value = '';
+            document.getElementById('txt_guardado_ok').style.display = 'none';
+        }
+    }
+
+    function procesarFormulario(tipoModulo) {
+        document.getElementById('txt_guardado_ok').style.display = 'none';
+        let datosAEnviar = {};
+        
+        let numeroHC = document.getElementById('identificador_hc').value || "No registrado";
+
+        if (tipoModulo === 1) {
+            generarEvolucion();
+            
+            let intervs = [];
+            if(document.getElementById('int_oxigeno').checked) intervs.push("O2");
+            if(document.getElementById('int_aspiracion').checked) intervs.push("Aspiracion");
+            if(document.getElementById('int_farmacos').checked) intervs.push("Farmacos ("+document.getElementById('int_farmacos_detalle').value+")");
+            if(document.getElementById('int_fluidos').checked) intervs.push("Fluidos");
+            if(document.getElementById('int_antibioticos').checked) intervs.push("ATB ("+document.getElementById('int_antibioticos_detalle').value+")");
+            if(document.getElementById('int_analgesia').checked) intervs.push("Analgesia");
+            if(document.getElementById('int_estudios').checked) intervs.push("Estudios");
+            if(document.getElementById('int_interconsulta').checked) intervs.push("Interconsulta");
+            if(document.getElementById('int_proporcionalidad').checked) intervs.push("AET Revisión");
+            if(document.getElementById('int_familia').checked) intervs.push("Familia");
+
+            let planes = [];
+            if(document.getElementById('plan_sala').checked) planes.push("Sala monitoreo");
+            if(document.getElementById('plan_1hora').checked) planes.push("Reeval 1h");
+            if(document.getElementById('plan_30min').checked) planes.push("Reeval 30m");
+            if(document.getElementById('plan_escalamiento').checked) planes.push("UTI/UCO");
+            if(document.getElementById('plan_adecuacion').checked) planes.push("AET");
+            if(document.getElementById('plan_otro').checked) planes.push(document.getElementById('plan_otro_detalle').value);
+
+            datosAEnviar = {
+                modulo: "F-01 ACTIVACION",
+                hc: numeroHC,
+                news: document.getElementById('valor_news').value,
+                fr_resp: document.getElementById('valor_fr_resp').value,
+                sat_resp: document.getElementById('valor_sat_resp').value,
+                ta_hemo: document.getElementById('valor_ta_hemo').value,
+                fc_hemo: document.getElementById('valor_fc_hemo').value,
+                fr_hemo: document.getElementById('valor_fr_hemo').value,
+                sensorio: document.getElementById('check_sensorio').checked ? "Sí" : "No",
+                otro_motivo: document.getElementById('texto_otro').value,
+                diagnostico: document.getElementById('diag_internacion').value,
+                comorbilidades: document.getElementById('comorbilidades').value,
+                directivas: document.querySelector('input[name="directivas"]:checked')?.value || "",
+                onr: document.querySelector('input[name="onr"]:checked')?.value || "",
+                via_aerea: document.querySelector('input[name="via_intervenida"]:checked')?.value || "",
+                via_detalle: document.getElementById('via_detalle').value,
+                fr_eval: document.getElementById('eval_fr').value,
+                sat_eval: document.getElementById('eval_sat').value,
+                o2_eval: document.querySelector('input[name="opcion_o2"]:checked')?.value || "",
+                ta_eval: document.getElementById('eval_ta').value,
+                fc_eval: document.getElementById('eval_fc').value,
+                perf_eval: document.querySelector('input[name="opcion_perfusion"]:checked')?.value || "",
+                glasgow: document.getElementById('gcs_total_pantalla').innerText,
+                confusion: document.querySelector('input[name="opcion_confusion"]:checked')?.value || "",
+                agitacion: document.querySelector('input[name="opcion_intervencion_agitacion"]:checked')?.value || "",
+                temp_eval: document.getElementById('eval_temp').value,
+                eva_eval: document.getElementById('eval_eva').value,
+                gluc_eval: document.getElementById('eval_glucemia').value,
+                otros_hallazgos: document.getElementById('eval_otros_hallazgos').value,
+                imp_diagnostica: document.getElementById('impresion_diagnostica').value,
+                intervenciones: intervs.join(" | "),
+                plan_definido: planes.join(" | ")
+            };
+        } else {
+            generarNotaReevaluacion();
+            
+            let planesRe = [];
+            if(document.getElementById('re_plan_sala').checked) planesRe.push("Sala monitoreo");
+            if(document.getElementById('re_plan_1hora').checked) planesRe.push("Reeval ERR 1h");
+            if(document.getElementById('re_plan_30min').checked) planesRe.push("Reeval 30m");
+            if(document.getElementById('re_plan_escalamiento').checked) planesRe.push("UTI/UCO");
+            if(document.getElementById('re_plan_adecuacion').checked) planesRe.push("AET");
+            if(document.getElementById('re_plan_otro').checked) planesRe.push(document.getElementById('re_plan_otro_detalle').value);
+
+            datosAEnviar = {
+                modulo: "F-02 REEVALUACION",
+                hc: numeroHC,
+                diagnostico: "Resp. Intervención: " + (document.getElementById('re_resp_mejoria').checked ? "Mejoría " : "") + (document.getElementById('re_resp_empeoramiento').checked ? "Empeoramiento" : ""),
+                fr_eval: document.getElementById('re_fr').value,
+                sat_eval: document.getElementById('re_sat').value,
+                o2_eval: document.querySelector('input[name="re_opcion_o2"]:checked')?.value || "",
+                ta_eval: document.getElementById('re_ta').value,
+                fc_eval: document.getElementById('re_fc').value,
+                perf_eval: document.querySelector('input[name="re_perfusion"]:checked')?.value || "",
+                glasgow: document.getElementById('re_gcs').value,
+                temp_eval: document.getElementById('re_temp').value,
+                gluc_eval: document.getElementById('re_gluc').value,
+                otros_hallazgos: "Lab: " + document.getElementById('re_metodo_laboratorio').value + " // Img: " + document.getElementById('re_metodo_imagen').value + " // ECG: " + document.getElementById('re_metodo_ecg').value,
+                imp_diagnostica: document.getElementById('re_comentarios').value,
+                plan_definido: planesRe.join(" | ")
+            };
+        }
+
+        if (URL_GOOGLE_SHEETS === "TU_URL_DE_APPS_SCRIPT_AQUI") {
+            alert("Nota clínica generada con éxito abajo para la Historia Clínica.\n\n(Para la sincronización en vivo con Excel recordá que debemos configurar la URL de Google Sheets más adelante).");
+            return;
+        }
+
+        const loadingText = document.getElementById('txt_sincronizando');
+        loadingText.style.display = "inline-block";
+
+        fetch(URL_GOOGLE_SHEETS, {
+            method: 'POST',
+            mode: 'no-cors',
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datosAEnviar)
+        })
+        .then(() => {
+            loadingText.style.display = "none";
+            document.getElementById('txt_guardado_ok').style.display = "inline";
+        })
+        .catch(error => {
+            loadingText.style.display = "none";
+            console.error("Error al guardar:", error);
+            alert("No se pudo conectar con la base de datos.");
+        });
+    }
+
+    function generarEvolucion() {
+        let nota = "EVALUACIÓN Y ACTIVACIÓN - EQUIPO DE RESPUESTA RÁPIDA (ERR)\n";
+        nota += "========================================================\n\n";
+        let motivos = [];
+        if (document.getElementById('check_news').checked) motivos.push("NEWS ≥ " + (document.getElementById('valor_news').value || ""));
+        if (document.getElementById('check_resp').checked) motivos.push("Deterioro resp (FR:"+document.getElementById('valor_fr_resp').value+" Sat:"+document.getElementById('valor_sat_resp').value+")");
+        if (document.getElementById('check_hemo').checked) motivos.push("Compromiso hemo (TA:"+document.getElementById('valor_ta_hemo').value+" FC:"+document.getElementById('valor_fc_hemo').value+")");
+        if (document.getElementById('check_sensorio').checked) motivos.push("Alteración del sensorio");
+        if (document.getElementById('check_otro').checked) motivos.push(document.getElementById('texto_otro').value);
+        nota += "1. MOTIVO DE ACTIVACIÓN: " + (motivos.length > 0 ? motivos.join(", ") : "No especificado") + ".\n\n";
+
+        nota += "2. ANTECEDENTES RELEVANTES:\n   - Diagnóstico: " + document.getElementById('diag_internacion').value + "\n   - Comorbilidades: " + document.getElementById('comorbilidades').value + "\n";
+        nota += "\n3. EVALUACIÓN CLÍNICA INICIAL (ABCDEF):\n";
+        nota += "   - A: Vía aérea intervenida: " + (document.querySelector('input[name="via_intervenida"]:checked')?.value || "No") + " (" + document.getElementById('via_detalle').value + ")\n";
+        nota += "   - B: FR " + document.getElementById('eval_fr').value + " rpm | SatO2 " + document.getElementById('eval_sat').value + "% | " + (document.querySelector('input[name="opcion_o2"]:checked')?.value || "") + "\n";
+        nota += "   - C: TA " + document.getElementById('eval_ta').value + " mmHg | FC " + document.getElementById('eval_fc').value + " lpm | Perfusión: " + (document.querySelector('input[name="opcion_perfusion"]:checked')?.value || "") + "\n";
+        nota += "   - D: Glasgow " + document.getElementById('gcs_total_pantalla').innerText + "/15 (Confusión: " + (document.querySelector('input[name="opcion_confusion"]:checked')?.value || "No") + " | Agitación: " + (document.querySelector('input[name="opcion_intervencion_agitacion"]:checked')?.value || "No") + ")\n";
+        nota += "   - E: Temp " + document.getElementById('eval_temp').value + "°C | EVA " + document.getElementById('eval_eva').value + "/10 | Glucemia " + document.getElementById('eval_glucemia').value + " mg/dl\n\n";
+        
+        nota += "4. IMPRESIÓN DIAGNÓSTICA: " + document.getElementById('impresion_diagnostica').value + "\n\n";
+        nota += "5. PLAN DEFINIDO: Procesado en sistema.";
+        document.getElementById('resultado_volucion').value = nota;
+    }
+
+    function generarNotaReevaluacion() {
+        let nota = "ERR REEVALUACIÓN - CONTROL Y SEGUIMIENTO\n";
+        nota += "========================================\n\n";
+        let respuestas = [];
+        if (document.getElementById('re_resp_mejoria').checked) respuestas.push("Mejoría clínica");
+        if (document.getElementById('re_resp_estabilidad').checked) respuestas.push("Estabilidad parcial");
+        if (document.getElementById('re_resp_sin_cambios').checked) respuestas.push("Sin cambios");
+        if (document.getElementById('re_resp_empeoramiento').checked) respuestas.push("Empeoramiento");
+        nota += "1. RESPUESTA A LAS INTERVENCIONES: " + respuestas.join(", ") + "\n\n";
+        nota += "2. PARÁMETROS CLÍNICOS ACTUALES DE CONTROL:\n";
+        nota += "   - Resp (A/B): FR " + document.getElementById('re_fr').value + " rpm | SatO2 " + document.getElementById('re_sat').value + "% | O2: " + (document.querySelector('input[name="re_opcion_o2"]:checked')?.value || "") + "\n";
+        nota += "   - Circ (C): TA " + document.getElementById('re_ta').value + " mmHg | FC " + document.getElementById('re_fc').value + " lpm | Perf: " + (document.querySelector('input[name="re_perfusion"]:checked')?.value || "") + "\n";
+        nota += "   - D/E: Glasgow " + document.getElementById('re_gcs').value + "/15 | Temp " + document.getElementById('re_temp').value + "°C | Glucemia " + document.getElementById('re_gluc').value + " mg/dl\n";
+        nota += "   - Comentarios: " + document.getElementById('re_comentarios').value + "\n\n";
+        nota += "RESULTADOS DE MÉTODOS COMPLEMENTARIOS:\n   - Lab: " + document.getElementById('re_metodo_laboratorio').value + "\n   - Img: " + document.getElementById('re_metodo_imagen').value + "\n   - ECG: " + document.getElementById('re_metodo_ecg').value + "\n\n";
+        nota += "3. PLAN DEFINIDO: Generado en base de datos.";
+        document.getElementById('resultado_volucion').value = nota;
+    }
+
+    function copiarTexto() {
+        const areaTexto = document.getElementById('resultado_volucion');
+        areaTexto.select();
+        navigator.clipboard.writeText(areaTexto.value);
+        const msg = document.getElementById('txt_copiado');
+        msg.style.display = 'inline';
+        setTimeout(() => { msg.style.display = 'none'; }, 2000);
+    }
+</script>
+</body>
+</html>
